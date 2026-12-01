@@ -15,6 +15,11 @@ param vnetAddressSpace = [
 // Virtual Network - Subnet Address Space
 param subnetAddressPrefix = '10.1.0.0/27'
 
+param dnsServers = [
+  '10.1.0.4'
+  '10.1.0.5'
+]
+
 // Entra Id Domain Services
 param domainName = 'ad.builtwithcaffeine.cloud'
 

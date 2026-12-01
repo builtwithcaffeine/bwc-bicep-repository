@@ -33,6 +33,9 @@ param vnetAddressSpace array
 @description('The Subnet Address Space.')
 param subnetAddressPrefix string
 
+@description('DNS Servers for the Virtual Network')
+param dnsServers array
+
 //
 // Entra Domain Services Parameters
 @description('Active Directory Domain Name')
@@ -69,6 +72,7 @@ var virtualNetworkConfig = {
       defaultOutboundAccess: false
     }
   ]
+  dnsServers: dnsServers
 }
 
 var domainServicesConfig = {
@@ -154,6 +158,7 @@ module createVirtualNetwork 'br/public:avm/res/network/virtual-network:0.10.2' =
     location: location
     addressPrefixes: virtualNetworkConfig.addressSpace
     subnets: virtualNetworkConfig.subnets
+    dnsServers: virtualNetworkConfig.dnsServers
     tags: tags
   }
   dependsOn: [
