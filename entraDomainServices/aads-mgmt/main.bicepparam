@@ -16,7 +16,7 @@ param virtualNetworkDnsServers = [
   '10.1.0.5'
 ]
 
-param bastionSkuName = 'Developer'
-param virtualMachineName = 'vm-windows-02'
+param bastionSkuName = 'Basic'
+param virtualMachineName = 'vm-${customerName}-aads'
 param adminUsername = 'ladm_bwcadmin'
 param adminPassword = ''

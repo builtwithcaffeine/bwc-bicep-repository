@@ -24,8 +24,10 @@ type virtualNetworkType = {
 }
 
 type bastionHostType = {
-  virtualNetworkResourceId: string
+  enableFileCopy: bool
+  enableKerberos: bool
   skuName: bastionSkuType
+  virtualNetworkResourceId: string
 }
 
 //
@@ -61,7 +63,9 @@ var networkSecurityGroupName = 'nsg-${customerName}-aads-mgmt${environment}-${lo
 
 var virtualNetworkName = 'vnet-${customerName}-aads-mgmt-${environment}-${locationShortCode}'
 
-var bastionHostName = 'bas-${customerName}--adds-mgmt-bastion-${environment}'
+var bastionHostName = 'bas-${customerName}-aads-mgmt-bastion-${environment}'
+
+var bastionPublicIpName = '${bastionHostName}-pip'
 
 //
 // Resource Variables and Values
@@ -125,8 +129,10 @@ var virtualNetworkSettings virtualNetworkType = {
 param bastionSkuName bastionSkuType
 
 var bastionHostSettings bastionHostType = {
-  virtualNetworkResourceId: createVirtualNetwork.outputs.resourceId
+  enableFileCopy: true
+  enableKerberos: true
   skuName: bastionSkuName
+  virtualNetworkResourceId: createVirtualNetwork.outputs.resourceId
 }
 
 //
@@ -253,6 +259,18 @@ module createVirtualNetwork 'br/public:avm/res/network/virtual-network:0.10.2' =
   ]
 }
 
+module createBationPublicIp 'br/public:avm/res/network/public-ip-address:0.13.0' = {
+  name: 'create-bastion-public-ip-${locationShortCode}'
+  scope: resourceGroup(resourceGroupName)
+  params: {
+    name: bastionPublicIpName
+    location: location
+  }
+  dependsOn: [
+    createResourceGroup
+  ]
+}
+
 module createAzureBastionHost 'br/public:avm/res/network/bastion-host:0.8.2' = {
   name: 'create-bastion-host-${locationShortCode}'
   scope: resourceGroup(resourceGroupName)
@@ -261,6 +279,9 @@ module createAzureBastionHost 'br/public:avm/res/network/bastion-host:0.8.2' = {
     location: location
     skuName: bastionHostSettings.skuName
     virtualNetworkResourceId: bastionHostSettings.virtualNetworkResourceId
+    enableFileCopy: bastionHostSettings.enableFileCopy
+    enableKerberos: bastionHostSettings.enableKerberos
+    bastionSubnetPublicIpResourceId: createBationPublicIp.outputs.resourceId
   }
   dependsOn: [
     createVirtualNetwork
