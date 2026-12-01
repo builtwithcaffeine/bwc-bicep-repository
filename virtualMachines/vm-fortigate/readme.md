@@ -71,5 +71,5 @@ plan a replacement and preserve any existing configuration and disks first.
 The data disk incurs additional Azure charges.
 
 ``` bash
-az deployment sub create --name 'iac-fortigate' --location uksouth --template-file ./infra/main.bicep --parameters ./infra/main.bicepparam
+az deployment sub create --name 'iac-fortigate' --location uksouth --template-file ./infra/main.bicep --parameters ./infra/main.bicepparam --confirm-with-what-if
 ```
