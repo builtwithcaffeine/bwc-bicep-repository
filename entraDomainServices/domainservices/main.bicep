@@ -69,7 +69,7 @@ var virtualNetworkConfig = {
       name: 'snet-domainservices'
       addressPrefix: subnetAddressPrefix
       networkSecurityGroupResourceId: createNetworkSecurityGroup.outputs.resourceId
-      defaultOutboundAccess: false
+      defaultOutboundAccess: true
     }
   ]
   dnsServers: dnsServers

@@ -33,19 +33,19 @@ type bastionHostType = {
 //
 
 @description('Customer Name')
-param customerName string = 'bwc1'
+param customerName string
 
 @description('Azure Location')
-param location string = 'westeurope'
+param location string
 
 @description('Azure Location - Short Code Suffix')
-param locationShortCode string = 'weu'
+param locationShortCode string
 
 @description('Environment Type')
-param environment environmentType = 'dev'
+param environment environmentType
 
 @description('Enable or disable NAT Gateway deployment')
-param enableNatGatewayDeployment bool = false
+param enableNatGatewayDeployment bool
 
 //
 // Resource Names
@@ -88,15 +88,16 @@ var natGatewaySettings = {
 //
 
 @description('Virtual Network Address Prefixes')
-param virtualNetworkAddressPrefixes array = [
-  '10.2.0.0/24'
-]
+param virtualNetworkAddressPrefixes string[]
 
 @description('Azure Bastion Subnet Address Prefix')
-param azureBastionSubnetAddressPrefix string = '10.2.0.0/26'
+param azureBastionSubnetAddressPrefix string
 
 @description('Compute Subnet Address Prefix')
-param computeSubnetAddressPrefix string = '10.2.0.64/26'
+param computeSubnetAddressPrefix string
+
+@description('Virtual Network DNS Servers')
+param virtualNetworkDnsServers string[]
 
 var virtualNetworkSettings virtualNetworkType = {
   addressPrefixes: virtualNetworkAddressPrefixes
@@ -114,14 +115,14 @@ var virtualNetworkSettings virtualNetworkType = {
       natGatewayResourceId: enableNatGatewayDeployment ? createNatGateway!.outputs.resourceId : ''
     }
   ]
-  dnsServers: []
+  dnsServers: virtualNetworkDnsServers
 }
 
 //
 // Bastion Host Settings
 //
 
-param bastionSkuName bastionSkuType = 'Developer'
+param bastionSkuName bastionSkuType
 
 var bastionHostSettings bastionHostType = {
   virtualNetworkResourceId: createVirtualNetwork.outputs.resourceId
@@ -132,12 +133,12 @@ var bastionHostSettings bastionHostType = {
 // Virtual Machine Settings
 //
 
-param virtualMachineName string = 'vm-windows-02'
+param virtualMachineName string
 
-param adminUsername string = 'ladm_intercept'
+param adminUsername string
 
 @secure()
-param adminPassword string = 'a8oa7xsBEsi8Pl4TWNUkuHQ3Xg'
+param adminPassword string
 
 var virtualMachineSettings = {
   timeZone: 'GMT Standard Time' // Get-TimeZone -ListAvailable | Select Id | Sort Id [GMT Standard Time, W. Europe Standard Time]

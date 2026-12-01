@@ -115,7 +115,7 @@ var virtualNetworkSettings virtualNetworkType = {
       addressPrefix: computeSubnetAddressPrefix
       networkSecurityGroupResourceId: createNetworkSecurityGroup.outputs.resourceId
       routeTableResourceId: createRouteTable.outputs.resourceId
-      defaultOutboundAccess: false
+      defaultOutboundAccess: true
       natGatewayResourceId: enableNatGatewayDeployment ? createNatGateway!.outputs.resourceId : ''
     }
   ]
