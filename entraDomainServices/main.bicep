@@ -81,7 +81,7 @@ var domainServicesConfig = {
 //
 // Azure Verified Modules
 
-module createResourceGroup 'br/public:avm/res/resources/resource-group:0.4.3' = {
+module createResourceGroup 'br/public:avm/res/resources/resource-group:0.4.4' = {
   name: 'createResourceGroup'
   params: {
     name: resourceGroupName
@@ -90,7 +90,7 @@ module createResourceGroup 'br/public:avm/res/resources/resource-group:0.4.3' = 
   }
 }
 
-module createLogAnalyticsWorkspace 'br/public:avm/res/operational-insights/workspace:0.15.0' = {
+module createLogAnalyticsWorkspace 'br/public:avm/res/operational-insights/workspace:0.16.2' = {
   name: 'createLogAnalyticsWorkspace'
   scope: resourceGroup(resourceGroupName)
   params: {
@@ -105,7 +105,7 @@ module createLogAnalyticsWorkspace 'br/public:avm/res/operational-insights/works
   ]
 }
 
-module createNetworkSecurityGroup 'br/public:avm/res/network/network-security-group:0.5.3' = {
+module createNetworkSecurityGroup 'br/public:avm/res/network/network-security-group:0.5.4' = {
   name: 'createNetworkSecurityGroup'
   scope: resourceGroup(resourceGroupName)
   params: {
@@ -146,7 +146,7 @@ module createNetworkSecurityGroup 'br/public:avm/res/network/network-security-gr
   ]
 }
 
-module createVirtualNetwork 'br/public:avm/res/network/virtual-network:0.8.0' = {
+module createVirtualNetwork 'br/public:avm/res/network/virtual-network:0.10.2' = {
   name: 'createVirtualNetwork'
   scope: resourceGroup(resourceGroupName)
   params: {
@@ -161,7 +161,7 @@ module createVirtualNetwork 'br/public:avm/res/network/virtual-network:0.8.0' = 
   ]
 }
 
-module createEntraDomainService 'br/public:avm/res/aad/domain-service:0.6.0' = {
+module createEntraDomainService 'br/public:avm/res/aad/domain-service:0.7.0' = {
   name: 'createDomainServiceDeployment'
   scope: resourceGroup(resourceGroupName)
   params: {
